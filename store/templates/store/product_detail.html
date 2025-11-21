@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.name }} | Online Outlet</title>
+    <link rel="stylesheet" href="{% static 'store/styles.css' %}">
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'home' %}">🛍️ Online Outlet</a></h1>
+    </header>
+
+    <main class="product-detail">
+        <div class="product-image">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <img src="{% static 'store/no-image.png' %}" alt="No image available">
+            {% endif %}
+        </div>
+
+        <div class="product-info">
+            <h2>{{ product.name }}</h2>
+            <p class="price"><strong>Price:</strong> ${{ product.price }}</p>
+            <p class="description">{{ product.description }}</p>
+            <p class="category"><strong>Category:</strong> {{ product.category.name }}</p>
+
+            {% if product.available %}
+                <form method="post" action="#">
+                    {% csrf_token %}
+                    <button type="submit" class="btn">Add to Cart</button>
+                </form>
+            {% else %}
+                <p class="out-of-stock">❌ Out of Stock</p>
+            {% endif %}
+
+            <p><a href="{% url 'home' %}">← Back to Shop</a></p>
+        </div>
+    </main>
+</body>
+</html>
+

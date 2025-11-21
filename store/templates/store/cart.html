@@ -1,0 +1,67 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>🛒 Your Cart</h2>
+    {% if cart %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart.values %}
+                <tr>
+                    <td>
+                        {% if item.image %}
+                            <img src="{{ item.image }}" alt="{{ item.name }}" width="60">
+                        {% endif %}
+                        {{ item.name }}
+                    </td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ item.price }}</td>
+                    <td>${{ item.price|floatformat:2|add:item.price|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h4 class="text-end">Total: ${{ total_price|floatformat:2 }}</h4>
+        <a href="#" class="btn btn-success">Checkout</a>
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+
+
+
+
+
+            
+                    <div class="container-fluid">
+    <div class="container">
+        <div class="row">
+            <div class='col-6'><h2 class="mb-4">All Products</h2>
+                </div>
+                <div class='lg-col-6'>
+                    <a class="btn btn-outline-light me-2 carts" href="{% url 'cart_detail' %}">
+        🛒 Cart 
+        {% if request.session.cart %}
+            ({{ request.session.cart|length }})
+        {% else %}
+            (0)
+        {% endif %}
+    </a></div>
+        </div>
+    </div>
+    </div> 
+            
+            
+                
+            
+        

@@ -1,0 +1,14 @@
+{% extends 'store/base.html' %}
+
+{% block title %}{{ product.name }} | Online Outlet{% endblock %}
+
+{% block content %}
+<div class="product-detail">
+    <h2>{{ product.name }}</h2>
+    {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    {% endif %}
+    <p><strong>Price:</strong> ${{ product.price }}</p>
+    <p><strong>Description:</strong> {{ product.description }}</p>
+</div>
+{% endblock %}
